@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Öğrenci Değerlendirme Ölçeği</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; line-height: 1.6; }
+        .kriter { margin-bottom: 15px; border-bottom: 1px solid #ddd; padding-bottom: 10px; }
+        input { width: 50px; padding: 5px; }
+        #sonuc { font-weight: bold; color: green; font-size: 1.2em; }
+    </style>
+</head>
+<body>
+    <h2>Değerlendirme Ölçeği</h2>
+    <div id="olcek">
+        <div class="kriter">Derse Katılım (25p): <input type="number" class="puan" max="25" oninput="hesapla()"></div>
+        <div class="kriter">Ödev Takibi (25p): <input type="number" class="puan" max="25" oninput="hesapla()"></div>
+        <div class="kriter">Materyal Getirme (25p): <input type="number" class="puan" max="25" oninput="hesapla()"></div>
+        <div class="kriter">Grup Çalışması (25p): <input type="number" class="puan" max="25" oninput="hesapla()"></div>
+    </div>
+    <p>Toplam Puan: <span id="sonuc">0</span></p>
+
+    <script>
+        function hesapla() {
+            let puanlar = document.querySelectorAll('.puan');
+            let toplam = 0;
+            puanlar.forEach(p => toplam += Number(p.value) || 0);
+            document.getElementById('sonuc').innerText = toplam;
+        }
+    </script>
+</body>
+</html>
